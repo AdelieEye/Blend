@@ -8,6 +8,7 @@ LIBS_DIR    := ./libs
 
 SRCS := $(shell find $(SRC_DIRS) -name '*.cpp' -or -name '*.c')
 LIBS := $(shell find $(LIBS_DIR) -maxdepth 2 -name '*.cpp' -or -name '*.c')
+LIBS := $(filter-out %imgui_demo.cpp, $(LIBS))
 SRCS += $(LIBS)
 
 OBJS := $(SRCS:%=$(BUILD_DIR)/%.o)
